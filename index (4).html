@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>10 Seconds Challenge · Grand Carnival</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Orbitron:wght@700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rye&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Original SVG art: ringmaster mascot + circus tent -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s-ring" viewBox="0 0 120 140">
+      <path d="M22 138L28 80Q56 68 84 80L90 138z" fill="#B5121B"/><path d="M56 76L44 138h12zM56 76l12 62H56z" fill="#850B12"/>
+      <path d="M44 78l12 26 12-26" fill="#FFF0D0"/><circle cx="56" cy="108" r="2.6" fill="#FFD76A"/><circle cx="56" cy="122" r="2.6" fill="#FFD76A"/>
+      <path d="M48 80l8 6 8-6-4 8h-8z" fill="#FFD76A"/>
+      <g class="arm"><path d="M84 86L104 62" stroke="#B5121B" stroke-width="12" stroke-linecap="round"/><circle cx="106" cy="57" r="7" fill="#FFF0D0"/></g>
+      <circle cx="56" cy="56" r="19" fill="#F3C8A0"/>
+      <ellipse class="eye" cx="49" cy="52" rx="2.6" ry="3.4" fill="#140507"/><ellipse class="eye" cx="63" cy="52" rx="2.6" ry="3.4" fill="#140507"/>
+      <path d="M44 61Q56 56 68 61Q62 66 56 62Q50 66 44 61z" fill="#390309"/>
+      <path class="m-smile" d="M49 68Q56 74 63 68" stroke="#850B12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path class="m-frown" d="M49 71Q56 65 63 71" stroke="#850B12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <g class="hat"><ellipse cx="56" cy="38" rx="31" ry="6" fill="#140507"/><rect x="38" y="6" width="36" height="32" rx="3" fill="#140507"/><rect x="38" y="28" width="36" height="7" fill="#B5121B"/><circle cx="56" cy="31.5" r="2.6" fill="#FFD76A"/></g>
+    </symbol>
+    <symbol id="s-tent" viewBox="0 0 100 90">
+      <path d="M50 10L4 46h23z" fill="#B5121B"/><path d="M50 10L27 46h23z" fill="#FFF0D0"/><path d="M50 10v36h23z" fill="#B5121B"/><path d="M50 10L73 46h23z" fill="#FFF0D0"/>
+      <rect x="10" y="46" width="80" height="38" fill="#850B12"/><path d="M40 84V64q10-14 20 0v20z" fill="#140507"/><path d="M50 10V0l13 4-13 4" fill="#FFD76A"/>
+    </symbol>
+  </svg>
+
+  <div class="drape l" aria-hidden="true"></div><div class="drape r" aria-hidden="true"></div>
+  <div class="sky" id="sky" aria-hidden="true">
+    <i class="star" style="left:12%;top:18%">★</i><i class="star" style="left:88%;top:26%;animation-delay:-.8s">★</i><i class="star" style="left:22%;top:62%;animation-delay:-1.6s">★</i>
+    <i class="star" style="left:78%;top:70%;animation-delay:-.4s">★</i><i class="star" style="left:50%;top:8%;animation-delay:-1.2s">★</i><i class="star" style="left:6%;top:84%;animation-delay:-2s">★</i>
+  </div>
+
+  <div class="shell">
+    <div class="topbar">
+      <div class="chip" id="sys"><i data-lucide="activity"></i><span class="dot"></span><span id="sysTxt">Ready</span></div>
+      <div class="chip" id="linkChip" data-s="off"><i data-lucide="usb"></i><span class="dot"></span><span id="linkTxt">ARDUINO OFFLINE</span></div>
+      <div class="chip"><i data-lucide="calendar-clock"></i><span id="clock">--:--</span></div>
+    </div>
+
+    <header class="title">
+      <div class="bulbs top"></div>
+      <span class="st l">★</span>
+      <div><h1>10 SECONDS CHALLENGE</h1><p class="tag"><i data-lucide="star"></i> THE GRAND CARNIVAL <i data-lucide="star"></i></p></div>
+      <span class="st r">★</span>
+      <div class="bulbs bot"></div>
+    </header>
+
+    <main>
+      <!-- LEFT: HOW TO PLAY -->
+      <aside class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><span class="num">1</span><p>Press the physical button.</p></li>
+          <li><span class="num">2</span><p>Stop the timer at exactly <b>10 seconds!</b></p></li>
+          <li><span class="num">3</span><p>Get the highest score!</p></li>
+        </ol>
+        <svg class="tent" viewBox="0 0 100 90" aria-hidden="true"><use href="#s-tent"/></svg>
+      </aside>
+
+      <!-- CENTER: TIMER STAGE -->
+      <section class="machine" id="timer">
+        <div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
+        <div class="bulbs top"></div><div class="bulbs bot"></div>
+        <span class="corner tl">★</span><span class="corner tr">★</span><span class="corner bl">★</span><span class="corner br">★</span>
+
+        <div class="content">
+          <div class="fs-title">10 SECONDS CHALLENGE</div>
+          <div class="target" id="targetDisplay">STOP AT 00:10 TO WIN! (Tolerance: ±0.30s)</div>
+
+          <div class="stage">
+            <svg class="chr mascot" viewBox="0 0 120 140" aria-hidden="true"><use href="#s-ring"/></svg>
+            <div class="bezel">
+              <div class="led" role="timer" aria-label="Arduino UNO web timer">
+                <div class="ghost" aria-hidden="true">88.88</div>
+                <div class="digits" id="digits">00.00</div>
+              </div>
+            </div>
+            <div class="winner-pop" aria-hidden="true">WINNER!</div>
+          </div>
+
+          <div class="lamps" aria-hidden="true"><i data-lucide="timer"></i><span class="l-ready">READY</span><span class="l-run">RUNNING</span><span class="l-win">WINNER</span><span class="l-fail">MISSED</span></div>
+          <div class="who" id="connectionHint">Press the physical button to start / stop</div>
+          <div class="state" id="state">PRESS BUTTON TO START</div>
+          <div class="who" id="who">Player: —</div>
+
+          <div class="namebar">
+            <button class="btn gold" id="nameBtn"><i data-lucide="user-round"></i><span id="nameLbl">ENTER PLAYER NAME</span></button>
+          </div>
+
+          <div id="result"></div>
+          <div class="ticket" id="ticket">
+            <div class="ticket-body">
+              <span class="ticket-label">SCORECARD</span>
+              <div id="aiFeedback"></div>
+            </div>
+          </div>
+
+          <div class="legend profile" id="legend">
+            <svg class="chr avatar" viewBox="0 0 120 140" aria-hidden="true"><use href="#s-ring"/></svg>
+            <div><div class="pname" id="pName">Guest</div><span id="playerStats" class="stats"><div class="stat"><b>0</b><span>Games</span></div><div class="stat"><b>0</b><span>Wins</span></div><div class="stat"><b>—</b><span>Best</span></div><div class="stat"><b>—</b><span>Avg miss</span></div></span></div>
+          </div>
+
+          <div class="ctrls">
+            <button class="btn gold" id="connectArduino"><i data-lucide="usb"></i><span>CONNECT ARDUINO</span></button>
+            <button class="btn" id="resetGame"><i data-lucide="rotate-ccw"></i>RESET GAME</button>
+            <button class="btn" id="fsBtn" aria-label="Toggle fullscreen timer"><i data-lucide="maximize"></i><span>FULLSCREEN</span></button>
+            <button class="btn ghost" id="muteBtn" aria-label="Toggle sound" aria-pressed="false"><i data-lucide="volume-2"></i></button>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status" hidden></div>
+      </section>
+
+      <!-- RIGHT: CARNIVAL CHAMPIONS -->
+      <aside class="leaderboard-panel">
+        <h2><i data-lucide="trophy"></i> CARNIVAL CHAMPIONS</h2>
+        <div class="scroll" id="leaderboardList"><p class="empty-msg">Loading scores...</p></div>
+        <button class="btn ghost" id="refreshBoard"><i data-lucide="refresh-cw"></i> Refresh Scores</button>
+      </aside>
+    </main>
+
+    <!-- BOTTOM: RIBBON BANNER -->
+    <section class="banner-wrap">
+      <svg class="tent l" viewBox="0 0 100 90" aria-hidden="true"><use href="#s-tent"/></svg>
+      <svg class="tent r" viewBox="0 0 100 90" aria-hidden="true"><use href="#s-tent"/></svg>
+      <svg class="ribbon" viewBox="0 0 800 130" role="img" aria-label="Are you ready?">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4202A"/><stop offset="1" stop-color="#850B12"/></linearGradient></defs>
+        <path d="M60 62L10 74L34 92L10 110L60 106z" fill="#5a070d" stroke="#D9A441" stroke-width="3"/>
+        <path d="M740 62L790 74L766 92L790 110L740 106z" fill="#5a070d" stroke="#D9A441" stroke-width="3"/>
+        <path d="M50 50Q400 -22 750 50V108Q400 36 50 108z" fill="url(#rg)" stroke="#FFD76A" stroke-width="4"/>
+        <path id="arc" d="M80 92Q400 8 720 92" fill="none"/>
+        <text class="rib-text"><textPath href="#arc" startOffset="50%" text-anchor="middle">ARE YOU READY?</textPath></text>
+      </svg>
+      <p class="sub2">★ BEAT THE TIMER &amp; WIN! ★</p>
+    </section>
+  </div>
+
+  <dialog id="nameDlg" aria-labelledby="nameTtl">
+    <svg class="chr dlg-av" viewBox="0 0 120 140" aria-hidden="true"><use href="#s-ring"/></svg>
+    <h3 id="nameTtl">PLAYER NAME</h3>
+    <p>Enter your name to track your stats and save to the leaderboard.</p>
+    <input id="nameIn" maxlength="20" placeholder="Type your name" autocomplete="off" aria-label="Player name">
+    <div class="row">
+      <button class="btn ghost" id="nameCancel">CANCEL</button>
+      <button class="btn" id="nameSave">SAVE NAME</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
